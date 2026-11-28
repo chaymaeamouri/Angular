@@ -1,0 +1,103 @@
+<section class="emprunts">
+  <h2>📖 Mes emprunts</h2>
+
+  <div class="ajout">
+    <input
+      #titre
+      type="text"
+      placeholder="Titre du livre"
+      [value]="nouveauTitre()"
+      (input)="nouveauTitre.set(titre.value)"
+    />
+    <input
+      #auteur
+      type="text"
+      placeholder="Auteur"
+      [value]="nouvelAuteur()"
+      (input)="nouvelAuteur.set(auteur.value)"
+    />
+    <input
+      #prix
+      type="number"
+      min="0"
+      step="0.01"
+      placeholder="Prix (€)"
+      [value]="nouveauPrix()"
+      (input)="nouveauPrix.set(prix.value)"
+    />
+    <input
+      #qte
+      type="number"
+      min="1"
+      step="1"
+      placeholder="Qté"
+      [value]="nouvelleQuantite()"
+      (input)="nouvelleQuantite.set(qte.value)"
+    />
+    <button class="btn-ajouter" (click)="ajouter()" [disabled]="!peutAjouter()">
+      Ajouter
+    </button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Auteur</th>
+        <th>Prix unitaire</th>
+        <th>Quantité</th>
+        <th>Sous-total</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (livre of bibliotheque().livres; track livre.id) {
+        <tr>
+          <td class="titre">{{ livre.titre }}</td>
+          <td>{{ livre.auteur }}</td>
+          <td>{{ formatPrix(livre.prix) }}</td>
+          <td class="qte">
+            <button (click)="diminuer(livre.id)" title="Diminuer">−</button>
+            <span>{{ livre.quantite }}</span>
+            <button (click)="augmenter(livre.id)" title="Augmenter">+</button>
+          </td>
+          <td>{{ formatPrix(livre.prix * livre.quantite) }}</td>
+          <td>
+            <button class="btn-suppr" (click)="retirer(livre.id)" title="Retirer">✕</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6" class="vide">Aucun livre emprunté pour le moment.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="resume">
+    <div>
+      <span>Titres différents</span>
+      <strong>{{ bibliotheque().nombreTitres() }}</strong>
+    </div>
+    <div>
+      <span>Total exemplaires</span>
+      <strong>{{ bibliotheque().nombreLivres() }}</strong>
+    </div>
+    <div>
+      <span>Prix moyen</span>
+      <strong>{{ formatPrix(bibliotheque().prixMoyen()) }}</strong>
+    </div>
+    <div>
+      <span>Plus cher</span>
+      <strong>{{ bibliotheque().livreLePlusCher()?.titre ?? '—' }}</strong>
+    </div>
+    <div class="total">
+      <span>Total</span>
+      <strong>{{ formatPrix(bibliotheque().total()) }}</strong>
+    </div>
+  </div>
+
+  <button class="btn-vider" (click)="vider()" [disabled]="bibliotheque().estVide()">
+    Vider la liste
+  </button>
+</section>

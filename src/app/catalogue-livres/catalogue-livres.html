@@ -1,0 +1,14 @@
+<section class="catalogue">
+  <h2>📚 Catalogue des livres</h2>
+  <div class="grille">
+    @for (livre of livresDisponibles(); track livre.id) {
+      <article class="carte">
+        <span class="emoji">{{ livre.emoji }}</span>
+        <h3>{{ livre.titre }}</h3>
+        <p class="auteur">{{ livre.auteur }}</p>
+        <p class="prix">{{ formatPrix(livre.prix) }}</p>
+        <button class="btn-emprunter" (click)="emprunter(livre)">Emprunter</button>
+      </article>
+    }
+  </div>
+</section>

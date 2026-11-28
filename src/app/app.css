@@ -105,3 +105,8 @@
   background-color: #dbeafe;
   color: #1e40af;
 }
+
+.pill-session.green {
+  background-color: #d1fae5;
+  color: #065f46;
+}

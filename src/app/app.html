@@ -33,6 +33,13 @@
         >
           ⚡ Séance 3 (Signals)
         </button>
+        <button
+          class="tab-btn"
+          [class.active]="activeTab() === 'seance4'"
+          (click)="setActiveTab('seance4')"
+        >
+          📚 Séance 4 (Librairie & Modèles)
+        </button>
       </div>
     </div>
   </nav>
@@ -65,6 +72,16 @@
           <h4>Signals Angular Réactifs (signal, computed, update, set)</h4>
         </div>
         <app-task></app-task>
+      </section>
+    }
+
+    @if (activeTab() === 'all' || activeTab() === 'seance4') {
+      <section class="session-section">
+        <div class="session-indicator">
+          <span class="pill-session green">Séance 4 (28/11/2026)</span>
+          <h4>Modèles TypeScript & Communication (output, model)</h4>
+        </div>
+        <app-librairie></app-librairie>
       </section>
     }
 

@@ -1,0 +1,70 @@
+.catalogue {
+  padding: 1.5rem;
+}
+
+.catalogue h2 {
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 1.2rem;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.carte {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: box-shadow 0.2s;
+}
+
+.carte:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.emoji {
+  font-size: 2.2rem;
+}
+
+.carte h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.auteur {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.prix {
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+}
+
+.btn-emprunter {
+  margin-top: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: opacity 0.2s;
+}
+
+.btn-emprunter:hover {
+  opacity: 0.85;
+}
