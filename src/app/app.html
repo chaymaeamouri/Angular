@@ -40,6 +40,13 @@
         >
           📚 Séance 4 (Librairie & Modèles)
         </button>
+        <button
+          class="tab-btn"
+          [class.active]="activeTab() === 'seance5'"
+          (click)="setActiveTab('seance5')"
+        >
+          📝 Séance 5 (Services & Formulaire)
+        </button>
       </div>
     </div>
   </nav>
@@ -82,6 +89,16 @@
           <h4>Modèles TypeScript & Communication (output, model)</h4>
         </div>
         <app-librairie></app-librairie>
+      </section>
+    }
+
+    @if (activeTab() === 'all' || activeTab() === 'seance5') {
+      <section class="session-section">
+        <div class="session-indicator">
+          <span class="pill-session purple">Séance 5</span>
+          <h4>Services Angular (&#64;Injectable) & Formulaire Signal/Model</h4>
+        </div>
+        <app-reservation-form></app-reservation-form>
       </section>
     }
 

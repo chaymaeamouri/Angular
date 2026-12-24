@@ -1,0 +1,75 @@
+<section class="reservation-section">
+  <div class="form-card">
+    <h2>📝 Réserver un livre (Service & Formulaire Signal/Model)</h2>
+
+    <form class="reservation-form" (submit)="$event.preventDefault(); soumettre()">
+      <div class="champ">
+        <label for="res-nom">Nom complet</label>
+        <input
+          id="res-nom"
+          type="text"
+          placeholder="Votre nom"
+          [value]="nom()"
+          (input)="nom.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="champ">
+        <label for="res-email">Email</label>
+        <input
+          id="res-email"
+          type="email"
+          placeholder="exemple@email.com"
+          [value]="email()"
+          (input)="email.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="champ">
+        <label for="res-livre">Livre souhaité</label>
+        <input
+          id="res-livre"
+          type="text"
+          placeholder="Ex: Angular Moderne"
+          [value]="livreSouhaite()"
+          (input)="livreSouhaite.set($any($event.target).value)"
+        />
+      </div>
+
+      <button type="submit" class="btn-reserver" [disabled]="!estValide()">
+        Envoyer la réservation
+      </button>
+    </form>
+
+    @if (confirmation()) {
+      <p class="message-succes">{{ confirmation() }}</p>
+    }
+  </div>
+
+  <div class="liste-card">
+    <div class="liste-header">
+      <h3>📋 Demandes enregistrées ({{ empruntService.demandes().length }})</h3>
+      @if (empruntService.demandes().length > 0) {
+        <button class="btn-vider" (click)="empruntService.vider()">Tout effacer</button>
+      }
+    </div>
+
+    @for (demande of empruntService.demandes(); track demande.id) {
+      <div class="demande-item">
+        <div>
+          <strong>{{ demande.livre }}</strong>
+          <p>{{ demande.nom }} — {{ demande.email }} ({{ demande.date }})</p>
+        </div>
+        <button
+          class="btn-suppr"
+          (click)="empruntService.supprimerDemande(demande.id)"
+          title="Supprimer"
+        >
+          ✕
+        </button>
+      </div>
+    } @empty {
+      <p class="vide">Aucune réservation envoyée pour le moment.</p>
+    }
+  </div>
+</section>
